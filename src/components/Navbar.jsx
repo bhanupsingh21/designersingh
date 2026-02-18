@@ -33,7 +33,7 @@ const Navbar = () => {
         >
             <div className="container flex justify-between items-center">
                 <a href="#" className={styles.logo}>
-                    Bhanu • Space<span>.</span>
+                    Bhanu's Space<span>.</span>
                 </a>
 
                 {/* Desktop Menu */}
