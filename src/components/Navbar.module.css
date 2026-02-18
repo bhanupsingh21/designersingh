@@ -1,0 +1,111 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 1.5rem 0;
+    transition: padding var(--transition-normal), background-color var(--transition-normal), backdrop-filter var(--transition-normal);
+}
+
+.scrolled {
+    padding: 1rem 0;
+    background-color: rgba(5, 5, 5, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-style: italic;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.desktopMenu {
+    display: flex;
+    gap: var(--space-md);
+}
+
+.navLink {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    position: relative;
+}
+
+.navLink:hover {
+    color: var(--text-primary);
+}
+
+.navLink::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent);
+    transition: width var(--transition-fast);
+}
+
+.navLink:hover::after {
+    width: 100%;
+}
+
+.mobileToggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.mobileMenu {
+    position: fixed;
+    top: 70px;
+    /* Below navbar */
+    left: var(--space-sm);
+    right: var(--space-sm);
+    background: var(--bg-card);
+    padding: var(--space-md);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    display: none;
+    /* Hidden by default on desktop, shown via React state logic but we use CSS media query for structure */
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+    .desktopMenu {
+        display: none;
+    }
+
+    .mobileToggle {
+        display: block;
+    }
+
+    .mobileMenu {
+        display: block;
+        /* Controlled by React, but this ensures it CAN show */
+    }
+
+    .mobileLinks {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+        text-align: center;
+    }
+
+    .mobileLinks a {
+        padding: 1rem;
+        color: var(--text-primary);
+        font-size: 1.1rem;
+    }
+}

@@ -1,0 +1,280 @@
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    /* Changed to column to stack content and marquee if needed, though marquee is absolute */
+    justify-content: center;
+    /* Center content vertically */
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 0;
+    background-color: #022c22;
+    /* Deep green inspired by reference, or keep black if preferred. Let's try deep green/black hybrid */
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    background-color: var(--bg-primary);
+    /* Fallback/Base */
+    animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+    0% {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: 50px 50px;
+    }
+}
+
+/* Bright grid overlay — only visible near the mouse cursor via mask */
+.gridBright {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.25) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridMove 20s linear infinite;
+}
+
+/* Vignette / Fade for the grid */
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 40%, var(--bg-primary) 100%);
+    pointer-events: none;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-sm);
+    position: relative;
+    z-index: 10;
+    width: 100%;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* Equal width to give image more room */
+    gap: var(--space-xl);
+    align-items: center;
+}
+
+/* Left Side - Visual */
+.visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.imageContainer {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    /* Significantly increased */
+    aspect-ratio: auto;
+    display: flex;
+    justify-content: center;
+}
+
+.profileImage {
+    width: 100%;
+    height: auto;
+    background: transparent;
+    position: relative;
+    /* Removed purple drop-shadow */
+    filter: none;
+}
+
+.profileImage {
+    width: 100%;
+    height: auto;
+    background: transparent;
+    position: relative;
+    /* Removed purple drop-shadow */
+    filter: none;
+}
+
+.imageGrayscale {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: grayscale(100%);
+    transition: filter 0.3s ease;
+}
+
+.imageColor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Right Side - Text */
+.textContent {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.headerRow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.heyThere {
+    font-family: var(--font-sans);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+
+.arrowIcon {
+    color: #a3e635;
+    /* Lime green accent from ref */
+    width: 32px;
+    height: 32px;
+    transform: rotate(45deg);
+}
+
+.introLine {
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    font-style: italic;
+    color: var(--text-primary);
+    margin-bottom: 0px;
+    line-height: 1;
+}
+
+.nameTitle {
+    font-family: var(--font-serif);
+    font-size: 5rem;
+    line-height: 1;
+    color: var(--text-primary);
+    margin-bottom: var(--space-md);
+    margin-left: -2px;
+    min-height: 1.2em;
+    /* Prevent layout shift */
+}
+
+.hindiName {
+    font-family: 'Gajraj One', sans-serif;
+    font-weight: 400;
+    font-size: 4.2rem;
+    /* Increased by 20% */
+    line-height: 1.2;
+}
+
+
+.bio {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 500px;
+    margin-bottom: var(--space-lg);
+    border-left: 2px solid #a3e635;
+    /* Lime accent */
+    padding-left: 1rem;
+}
+
+.bioHighlight {
+    color: #a3e635;
+    font-weight: 600;
+}
+
+.starIcon {
+    color: #a3e635;
+    margin-bottom: var(--space-md);
+    margin-left: 1rem;
+}
+
+.actions {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+@media (max-width: 900px) {
+    .content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: var(--space-lg);
+    }
+
+    .visual {
+        order: -1;
+        /* Image on top */
+    }
+
+    .textContent {
+        align-items: center;
+    }
+
+    .headerRow {
+        justify-content: center;
+    }
+
+    .bio {
+        text-align: left;
+        margin: 0 auto 2rem;
+    }
+}
+
+/* Marquee Styles */
+.marqueeContainer {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    pointer-events: none;
+    /* Let clicks pass through if needed */
+}
+
+.marqueeTrack {
+    display: flex;
+    gap: 4rem;
+    width: max-content;
+    will-change: transform;
+}
+
+.marqueeItem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.marqueeItem img {
+    height: 24px;
+    /* Reduced by 40% */
+    width: auto;
+    opacity: 0.5;
+    filter: grayscale(100%) brightness(1.5);
+    transition: all 0.3s ease;
+}
