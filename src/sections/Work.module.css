@@ -19,9 +19,7 @@
     overflow: hidden;
     padding: var(--space-md) 0 var(--space-xl);
     margin-top: var(--space-lg);
-    /* Mask to fade edges */
-    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    /* Mask removed for clean edges */
 }
 
 .scrollContainer::-webkit-scrollbar {
@@ -30,7 +28,7 @@
 
 .track {
     display: flex;
-    gap: var(--space-lg);
+    gap: var(--space-md);
     width: max-content;
     animation: scroll 60s linear infinite;
 }
@@ -52,22 +50,21 @@
 .card {
     display: flex;
     flex-direction: column;
-    min-width: 30vw;
-    max-width: 30vw;
+    min-width: 32vw;
+    max-width: 32vw;
     background: #ffffff;
-    /* White card background */
-    border-radius: 0;
+    border-radius: 20px;
     overflow: hidden;
     text-decoration: none;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
     transform-origin: center;
-    /* border: 4px solid #ffffff; Optional: Polaroid border effect */
+    border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 /* Image styling */
 .imageWrapper {
     width: 100%;
-    aspect-ratio: 16/9;
+    aspect-ratio: 4/3;
     position: relative;
     overflow: hidden;
     border-bottom: 1px solid rgba(0, 0, 0, 0.05);
@@ -76,13 +73,13 @@
 .image {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
     transition: transform 0.5s ease;
 }
 
 /* Card Info */
 .info {
-    padding: 1.5rem;
+    padding: 1.25rem 1.5rem 1rem;
     background: #ffffff;
     display: flex;
     flex-direction: column;
@@ -90,21 +87,24 @@
 }
 
 .title {
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-size: 1.75rem;
+    font-weight: 400;
     color: #18181b;
     /* Dark text for white card */
     margin: 0;
-    font-family: var(--font-display);
-    line-height: 1.2;
+    font-family: var(--font-serif);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
 }
 
-.category {
-    font-size: 0.95rem;
+.subtitle {
+    font-size: 0.9rem;
     color: #71717a;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.05em;
+    margin-top: 0.25rem;
+    font-family: var(--font-sans);
 }
 
 /* Hover Effects */

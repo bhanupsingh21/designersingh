@@ -158,8 +158,18 @@ const KnowMe = () => {
                 </div>
 
                 {/* Stickers */}
-                <img src={sticker1} alt="" className={styles.stickerLeft} />
-                <img src={sticker2} alt="" className={styles.stickerRight} />
+                <motion.img
+                    src={sticker1}
+                    alt=""
+                    className={styles.stickerLeft}
+                    style={{ y: useTransform(scrollYProgress, [0, 1], [0, -100]) }}
+                />
+                <motion.img
+                    src={sticker2}
+                    alt=""
+                    className={styles.stickerRight}
+                    style={{ y: useTransform(scrollYProgress, [0, 1], [0, -150]) }}
+                />
             </div>
         </section>
     );

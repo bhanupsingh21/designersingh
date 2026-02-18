@@ -115,8 +115,10 @@ const Work = () => {
                                 <img src={project.image} alt={project.title} className={styles.image} />
                             </div>
                             <div className={styles.info}>
-                                <h3 className={styles.title}>{project.title}</h3>
-                                <p className={styles.category}>{project.category}</p>
+                                <h3 className={styles.title}>
+                                    {project.title} <span style={{ opacity: 0.6, fontWeight: 300 }}>| {project.category}</span>
+                                </h3>
+                                <p className={styles.subtitle}>Concept Design • Portfolio</p>
                             </div>
                         </motion.a>
                     ))}
@@ -140,8 +142,10 @@ const Work = () => {
                                 <img src={project.image} alt={project.title} className={styles.image} />
                             </div>
                             <div className={styles.info}>
-                                <h3 className={styles.title}>{project.title}</h3>
-                                <p className={styles.category}>{project.category}</p>
+                                <h3 className={styles.title}>
+                                    {project.title} <span style={{ opacity: 0.6, fontWeight: 300 }}>| {project.category}</span>
+                                </h3>
+                                <p className={styles.subtitle}>Concept Design • Portfolio</p>
                             </div>
                         </motion.a>
                     ))}

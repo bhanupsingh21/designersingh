@@ -60,7 +60,7 @@ const About = () => {
                                 </div>
                                 <div className={styles.detail}>
                                     <span className={styles.detailLabel}>Education</span>
-                                    <span className={styles.detailValue}>B.Tech, Computer Science</span>
+                                    <span className={styles.detailValue}>BSc, Computer Science</span>
                                 </div>
                             </div>
                         </div>

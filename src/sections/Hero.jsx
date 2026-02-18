@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence, useMotionValue, useMotionTemplate } from 'framer-motion';
+import { motion, AnimatePresence, useMotionValue, useMotionTemplate, useScroll, useTransform } from 'framer-motion';
 import { ArrowDownLeft, Asterisk, Download, ArrowRight } from 'lucide-react';
 import Button from '../components/Button';
 import styles from './Hero.module.css';
@@ -10,6 +10,13 @@ import resumePdf from '../assets/Bhanu_resume-Product_designer.pdf';
 const Hero = () => {
   const [isHindi, setIsHindi] = useState(false);
   const heroRef = useRef(null);
+
+  // Parallax Setup
+  const { scrollY } = useScroll();
+  const backgroundY = useTransform(scrollY, [0, 500], [0, 150]); // Slow background
+  const imageY = useTransform(scrollY, [0, 500], [0, 100]); // Medium image
+  const textY = useTransform(scrollY, [0, 500], [0, 200]); // Fast text
+  const textOpacity = useTransform(scrollY, [0, 300], [1, 0]); // Fade out text
 
   // Motion values for high-performance updates
   const mouseX = useMotionValue(-1000);
@@ -71,6 +78,7 @@ const Hero = () => {
         style={{
           maskImage: gridMask,
           WebkitMaskImage: gridMask,
+          y: backgroundY
         }}
       />
       <div className={styles.container}>
@@ -81,6 +89,7 @@ const Hero = () => {
             initial={{ opacity: 0, scale: 0.9, rotate: -2 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ duration: 0.8 }}
+            style={{ y: imageY }}
           >
             <div
               className={styles.imageContainer}
@@ -118,6 +127,7 @@ const Hero = () => {
             className={styles.textContent}
             initial="hidden"
             animate="visible"
+            style={{ y: textY, opacity: textOpacity }}
             variants={{
               hidden: { opacity: 0, x: 20 },
               visible: {
